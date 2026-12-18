@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Trace · Browser studio</title><link rel="stylesheet" href="/style.css"><script defer src="/shell.js"></script><script defer src="/results.js"></script><script defer src="/app.js"></script></head>
+<body data-surface="browser">
+<a class="skip-link" href="#main">Skip to content</a>
+<aside id="shell-sidebar" class="shell-sidebar"></aside>
+<div class="shell-page">
+<header class="shell-top">
+<button type="button" id="shell-toggle" aria-label="Toggle sidebar" aria-controls="shell-sidebar">☰</button>
+<span class="shell-crumb">Interactive automation</span>
+<div class="push"></div><button id="workspace" class="active">Workspace</button><button id="history">History</button><button id="health">Checking Ollama…</button>
+<button type="button" id="shell-theme" aria-label="Toggle dark theme"></button>
+</header>
+<main id="main" tabindex="-1">
+<div id="error" role="alert" hidden></div>
+<section id="archive" hidden><h1>Run history</h1><p>Open a run to review its evidence or reuse its task.</p><div class="card" id="rows"></div></section>
+<section id="work">
+<div class="row heading"><div><small>BROWSER AUTOMATION</small><h1>AI Browser Workspace</h1></div><span class="push"></span><select aria-label="AI model" id="model"><option>qwen3.5:9b</option><option>gemma4:12b-mlx</option></select><button id="run" class="primary">Start Automation</button></div>
+<div class="grid">
+<div class="card">
+<div class="row bar"><h2>Task JSON</h2><span class="push"></span><button id="import">Import</button><input type="file" id="file" accept=".json" hidden><button id="export">Export</button><button id="format">Format</button></div>
+<div class="row inset"><select id="templates" aria-label="Load template"></select><button id="save">Save template</button></div>
+<div class="editor"><pre aria-hidden="true" id="color"></pre><textarea id="json" aria-label="Task JSON" spellcheck="false" wrap="off"></textarea></div>
+<div id="valid"></div>
+<div class="inset"><label><input type="checkbox" id="auth"> I have permission to interact with these origins</label><code id="origins"></code><p>Leave unchecked for read-only public research. Actions may pause for approval. Tasks, screenshots and results are stored locally.</p></div>
+</div>
+<div class="stack">
+<div class="card">
+<div class="bar row"><h2>Execution</h2><span id="status">Idle</span><span class="push"></span><button id="resume" hidden>Approve &amp; resume</button><button id="stop" disabled>■ Stop</button></div>
+<div class="inset"><div class="metrics"><div>Step budget<strong id="steps">0 / 20</strong></div><div>Elapsed<strong id="elapsed">00:00</strong></div><div>AI Processing Time<strong id="ai">—</strong></div><div>Browser<strong id="browser">—</strong></div></div>
+<progress id="progress" value="0" max="20"></progress><div id="current">Ready for a task</div><div id="prompt" hidden></div></div>
+</div>
+<div class="card">
+<div class="row bar"><button class="active" id="live">Live log</button><button id="proof">Results</button><span class="push"></span></div>
+<div id="logs"><p>Run a task to follow each action here.</p></div><div id="gallery" hidden></div>
+</div></div></div></section>
+</main></div></body></html>

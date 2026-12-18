@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Browser Agent Test</title>
+</head>
+<body>
+<h1>Browser Automation Test</h1>
+
+<input id="search" placeholder="Search products">
+<button onclick="search()">Search</button>
+
+<div id="results"></div>
+
+<script>
+function search() {
+    const value = document.getElementById("search").value;
+    document.getElementById("results").textContent =
+        "Search results for: " + value;
+}
+</script>
+
+<div style="height:1200px"></div>
+<h2>End of page</h2>
+</body>
+</html>

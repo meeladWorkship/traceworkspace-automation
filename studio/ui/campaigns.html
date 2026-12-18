@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Campaigns · Trace</title><link rel="stylesheet" href="/style.css"><script defer src="/shell.js"></script><script defer src="/results.js"></script><script defer src="/review.js"></script><script defer src="/campaigns.js"></script></head>
+<body data-surface="campaign">
+<a class="skip-link" href="#main">Skip to content</a>
+<aside id="shell-sidebar" class="shell-sidebar"></aside>
+<div class="shell-page">
+<header class="shell-top">
+<button type="button" id="shell-toggle" aria-label="Toggle sidebar" aria-controls="shell-sidebar">☰</button>
+<span class="shell-crumb">QA management</span>
+<div class="push"></div><button id="qa-disconnect" type="button" hidden>Logout</button>
+<button type="button" id="shell-theme" aria-label="Toggle dark theme"></button>
+</header>
+<main id="main" class="qa" tabindex="-1">
+<h1 id="qa-heading">Overview</h1>
+<form id="qa-login" class="card inset row">
+<label for="qa-token">Workspace token</label><input type="password" id="qa-token" autocomplete="off" required>
+<button class="primary">Connect</button>
+</form>
+<p id="qa-state" role="status"></p>
+<div id="qa-workspace" hidden>
+<div class="grid">
+<section id="qa-list" class="card inset" aria-label="Records"></section>
+<section id="qa-panel" class="card inset" aria-label="Details">
+<h2 id="qa-title">Details</h2>
+<form id="qa-edit" hidden>
+<label for="qa-name">Name</label><input id="qa-name" pattern="[a-zA-Z0-9][a-zA-Z0-9_.\-]{0,63}" required>
+<label for="qa-json">Configuration JSON</label><textarea id="qa-json" rows="18" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+<div class="row">
+<button class="primary">Save Version</button><button type="button" id="qa-cancel-edit">Cancel</button><button type="button" id="qa-validate">Validate</button>
+<button type="button" id="qa-import">Import JSON</button><input type="file" id="qa-file" accept=".json" hidden>
+<button type="button" id="qa-export">Export JSON</button>
+</div>
+</form>
+<div id="qa-detail"></div>
+</section>
+</div>
+</div>
+</main></div></body></html>

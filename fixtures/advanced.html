@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Advanced Automation Lab</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #eef2f7;
+    padding: 30px;
+}
+main {
+    max-width: 800px;
+    margin: auto;
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+}
+section {
+    padding: 20px;
+    margin-bottom: 20px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+}
+input, select, textarea, button {
+    padding: 10px;
+    margin: 8px;
+}
+button {
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+</style>
+</head>
+<body>
+<main>
+<h1>Advanced Browser Automation Lab</h1>
+
+<section>
+<h2>Keyboard Search</h2>
+<form onsubmit="event.preventDefault();
+document.getElementById('result').textContent =
+'Search result: ' + document.getElementById('query').value;">
+<input id="query" placeholder="Search products" required>
+<button type="submit">Search</button>
+</form>
+<p id="result"></p>
+</section>
+
+<section>
+<h2>Customer Form</h2>
+<form id="customerForm">
+<label>Full Name
+<input name="name" placeholder="Full Name" required>
+</label><br>
+<label>Email
+<input name="email" type="email" placeholder="Email" required>
+</label><br>
+<label>Country
+<select name="country" required>
+<option value="">Select country</option>
+<option>Pakistan</option>
+<option>United Kingdom</option>
+<option>United States</option>
+</select>
+</label><br>
+
+<label>
+<input type="radio" name="account" value="Personal" required>
+Personal
+</label>
+<label>
+<input type="radio" name="account" value="Business">
+Business
+</label><br>
+
+<label>
+<input type="checkbox" name="updates" value="Yes">
+Receive updates
+</label><br>
+
+<label>Message
+<textarea name="message" placeholder="Message"></textarea>
+</label><br>
+
+<button type="submit">Save Profile</button>
+</form>
+<pre id="profileResult"></pre>
+</section>
+
+<section>
+<h2>Dynamic Content</h2>
+<button onclick="setTimeout(() => {
+document.getElementById('dynamic').textContent =
+'Dynamic content loaded successfully';
+}, 1500)">Load Content</button>
+<p id="dynamic"></p>
+</section>
+
+<section>
+<h2>Tab Management</h2>
+<a href="details.html" target="_blank" rel="noopener">
+Open Details in New Tab
+</a>
+</section>
+
+<div style="height:600px"></div>
+<h2>End of Advanced Test Page</h2>
+</main>
+
+<script>
+document.getElementById('customerForm')
+.addEventListener('submit', function(event) {
+    event.preventDefault();
+    const data = Object.fromEntries(new FormData(this));
+    document.getElementById('profileResult').textContent =
+        'Profile saved successfully\n' +
+        JSON.stringify(data, null, 2);
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Form Controls Lab</title></head>
+<body>
+<main>
+<h1>Form Controls Lab</h1>
+<form id="prefs">
+<label>Country
+<select id="country" name="country" required>
+<option value="">Choose</option>
+<option value="pk">Pakistan</option>
+<option value="uk">United Kingdom</option>
+<option value="us">United States</option>
+</select>
+</label>
+<label><input type="radio" id="plan-basic" name="plan" value="Basic" required> Basic</label>
+<label><input type="radio" id="plan-pro" name="plan" value="Pro"> Pro</label>
+<label><input type="checkbox" id="news" name="news"> News</label>
+<label>Notes <textarea id="notes" name="notes" placeholder="Notes"></textarea></label>
+<button type="submit" id="save">Save Preferences</button>
+</form>
+<pre id="saved"></pre>
+<form id="search">
+<input id="term" name="term" required placeholder="Search term">
+<button type="submit" id="go">Submit Term</button>
+</form>
+<p id="searchout"></p>
+<button id="disable-toggle" onclick="document.getElementById('later').disabled=false;document.getElementById('status').textContent='Controls enabled'">Enable action</button>
+<button id="later" disabled onclick="document.getElementById('status').textContent='Action ready'">Run when ready</button>
+<p id="status"></p>
+<input id="kbd" placeholder="Keyboard">
+<p id="keyout"></p>
+<button id="append" onclick="setTimeout(() => {document.getElementById('status').textContent='New content arrived'}, 200)">Append later</button>
+<a id="download" href="/upload-sample.txt" download="sample.txt">Download sample</a>
+<input id="file" type="file" name="attachment">
+<div style="height:800px"></div>
+<p id="bottom">Bottom marker</p>
+</main>
+<script>
+document.getElementById('prefs').addEventListener('submit', event => {
+    event.preventDefault();
+    const data = Object.fromEntries(new FormData(event.currentTarget));
+    document.getElementById('saved').textContent = 'Saved: ' + data.country + ' / ' + data.plan + ' / ' + data.notes;
+});
+document.getElementById('search').addEventListener('submit', event => {
+    event.preventDefault();
+    document.getElementById('searchout').textContent = 'Submitted term: ' + document.getElementById('term').value;
+});
+document.getElementById('kbd').addEventListener('keydown', event => {
+    if (event.key === 'Escape') document.getElementById('keyout').textContent = 'Escape handled';
+});
+document.getElementById('go').addEventListener('focus', () => {
+    document.getElementById('keyout').textContent = 'Go focused';
+});
+</script>
+</body>
+</html>
